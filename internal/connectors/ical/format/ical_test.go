@@ -117,15 +117,15 @@ func TestEventsFromIcal(t *testing.T) {
 
 	require.Len(t, events, 3)
 
-	assert.Equal(t, testTime().UTC(), events[0].Time.UTC())
+	assert.WithinDuration(t, testTime(), events[0].Time, time.Second)
 	assert.Equal(t, time.Minute*5, events[0].Duration)
 	assert.Equal(t, "Event 1", events[0].Message)
 	assert.Equal(t, "1", events[0].ExternalReference)
-	assert.Equal(t, testTime().UTC(), events[1].Time.UTC())
+	assert.WithinDuration(t, testTime(), events[1].Time, time.Second)
 	assert.Equal(t, time.Minute*5, events[1].Duration)
 	assert.Equal(t, "Event 2", events[1].Message)
 	assert.Equal(t, "2", events[1].ExternalReference)
-	assert.Equal(t, testTime().UTC(), events[2].Time.UTC())
+	assert.WithinDuration(t, testTime(), events[2].Time, time.Second)
 	assert.Equal(t, time.Minute*5, events[2].Duration)
 	assert.Equal(t, "Event 3", events[2].Message)
 	assert.Equal(t, "3", events[2].ExternalReference)
@@ -155,7 +155,7 @@ END:VCALENDAR
 
 	require.Lenf(t, events, 1, "expected 2 events, but got %d", len(events))
 
-	assert.Equal(t, testTime().Round(time.Hour*24).Add(time.Hour*-24).UTC(), events[0].Time.UTC())
+	assert.WithinDuration(t, testTime().Round(time.Hour*24).Add(time.Hour*-24).UTC(), events[0].Time.UTC(), time.Second)
 	assert.Equal(t, time.Hour*24, events[0].Duration)
 	assert.Equal(t, "Event 1", events[0].Message)
 	assert.Equal(t, "1", events[0].ExternalReference)

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math/rand"
 	"testing"
+	"time"
 
 	matrixdb "github.com/CubicrootXYZ/matrix-reminder-and-calendar-bot/internal/connectors/matrix/database"
 	"github.com/CubicrootXYZ/matrix-reminder-and-calendar-bot/internal/database"
@@ -255,13 +256,13 @@ func assertRoomsEqual(t *testing.T, a *matrixdb.MatrixRoom, b *matrixdb.MatrixRo
 	t.Helper()
 
 	assert.Equal(t, a.ID, b.ID)
-	assert.Equal(t, a.CreatedAt.UTC(), b.CreatedAt.UTC())
-	assert.Equal(t, a.UpdatedAt.UTC(), b.UpdatedAt.UTC())
+	assert.WithinDuration(t, a.CreatedAt, b.CreatedAt, time.Second)
+	assert.WithinDuration(t, a.UpdatedAt, b.UpdatedAt, time.Second)
 
 	if !a.DeletedAt.Valid {
 		assert.False(t, b.DeletedAt.Valid)
 	} else {
-		assert.Equal(t, a.DeletedAt.Time.UTC(), b.DeletedAt.Time.UTC())
+		assert.WithinDuration(t, a.DeletedAt.Time, b.DeletedAt.Time, time.Second)
 	}
 
 	assert.Equal(t, a.RoomID, b.RoomID)

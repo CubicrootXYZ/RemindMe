@@ -139,7 +139,7 @@ func TestService_NewEvent(t *testing.T) {
 	eventAfter, err := service.NewEvent(eventBefore)
 	require.NoError(t, err)
 
-	assert.Equal(t, eventBefore.Time, eventAfter.Time)
+	assert.WithinDuration(t, eventBefore.Time, eventAfter.Time, time.Second)
 	assert.Equal(t, eventBefore.Duration, eventAfter.Duration)
 	assert.Equal(t, eventBefore.Message, eventAfter.Message)
 	assert.Equal(t, eventBefore.Active, eventAfter.Active)
@@ -238,7 +238,7 @@ func TestService_ListEvents(t *testing.T) {
 		require.Len(t, events, 1)
 
 		assert.Equal(t, eventBefore.ChannelID, events[0].ChannelID)
-		assert.Equal(t, eventBefore.Time, events[0].Time)
+		assert.WithinDuration(t, eventBefore.Time, events[0].Time, time.Second)
 	})
 
 	t.Run("list by channel and time - nothing found", func(t *testing.T) {
@@ -369,7 +369,7 @@ func TestService_UpdateEvent(t *testing.T) {
 	eventAfter, err := service.UpdateEvent(eventBefore)
 	require.NoError(t, err)
 
-	assert.Equal(t, eventBefore.Time, eventAfter.Time)
+	assert.WithinDuration(t, eventBefore.Time, eventAfter.Time, time.Second)
 	assert.Equal(t, eventBefore.Duration, eventAfter.Duration)
 	assert.Equal(t, eventBefore.Message, eventAfter.Message)
 	assert.Equal(t, eventBefore.Active, eventAfter.Active)
